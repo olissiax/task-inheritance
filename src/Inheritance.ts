@@ -16,6 +16,22 @@ export class Person {
     readonly _name: string;
     readonly _secondName: string;
     readonly _age: number;
+
+    // Конструктор принимает объект IPersonData
+    constructor(data: IPersonData) {
+        this._name = data.name;
+        this._secondName = data.secondName;
+        this._age = data.age;
+    }
+
+    // Метод возвращает объект IPersonData
+    getData(): IPersonData {
+        return {
+            name: this._name,
+            secondName: this._secondName,
+            age: this._age,
+        };
+    }
 }
 
 /*
@@ -24,4 +40,25 @@ export class Person {
  */
 export class Student extends Person {
     readonly _phone: string;
+
+    // Конструктор принимает объект IStudentData
+    constructor(data: IStudentData) {
+        // Вызываем родительский конструктор с частью данных
+        super({
+            name: data.name,
+            secondName: data.secondName,
+            age: data.age,
+        });
+        this._phone = data.phone;
+    }
+
+    // Метод возвращает объект IStudentData (переопределяет метод родителя)
+    getData(): IStudentData {
+        return {
+            name: this._name,
+            secondName: this._secondName,
+            age: this._age,
+            phone: this._phone,
+        };
+    }
 }
